@@ -1,0 +1,2404 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.Auction": {
+      "properties": {
+        "auction_integer_id": {
+          "type": "integer"
+        },
+        "ends_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "integer_id": {
+          "type": "integer"
+        },
+        "marketplace": {
+          "example": "WEEKLY",
+          "type": "string"
+        },
+        "name": {
+          "example": "2022 Weekly Auction #1",
+          "type": "string"
+        },
+        "payout_date": {
+          "type": "string"
+        },
+        "short_name": {
+          "example": "WA1",
+          "type": "string"
+        },
+        "starts_at": {
+          "type": "string"
+        },
+        "status": {
+          "example": "CLOSED",
+          "type": "string"
+        },
+        "timer": {
+          "$ref": "#/definitions/fanaticscollect.AuctionTimer"
+        },
+        "type": {
+          "example": "CollectWeeklyAuction",
+          "type": "string"
+        },
+        "urn": {
+          "example": "WEEKLY:8d27de96-6f1d-11ed-ab20-0a58a9feac02",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.AuctionTimer": {
+      "properties": {
+        "auction_ends_at": {
+          "example": "2022-01-24T03:00:00Z",
+          "type": "string"
+        },
+        "auction_starts_at": {
+          "example": "2022-01-14T03:00:00Z",
+          "type": "string"
+        },
+        "window_duration_seconds": {
+          "type": "integer"
+        },
+        "window_ends_at": {
+          "type": "string"
+        },
+        "window_ordinal": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.AuctionsResponse": {
+      "properties": {
+        "auctions": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.Auction"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.CardLadderEstimate": {
+      "properties": {
+        "estimated_max": {
+          "$ref": "#/definitions/fanaticscollect.Money"
+        },
+        "estimated_min": {
+          "$ref": "#/definitions/fanaticscollect.Money"
+        },
+        "estimated_value": {
+          "$ref": "#/definitions/fanaticscollect.Money"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.Categories": {
+      "properties": {
+        "category_parents": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "eye_appeal_grades": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "grading_services": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "marketplaces": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sold_item_categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sold_item_grading_services": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sold_item_sort_options": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.SortOption"
+          },
+          "type": "array"
+        },
+        "sort_options": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.SortOption"
+          },
+          "type": "array"
+        },
+        "statuses": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sub_categories": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.SubCategory"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.Images": {
+      "properties": {
+        "large": {
+          "type": "string"
+        },
+        "medium": {
+          "type": "string"
+        },
+        "small": {
+          "type": "string"
+        },
+        "thumbnail": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.InstantPackRelease": {
+      "properties": {
+        "cards_per_pack": {
+          "type": "integer"
+        },
+        "checklist_id": {
+          "type": "string"
+        },
+        "checklist_url": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "launch_at": {
+          "type": "string"
+        },
+        "listing_id": {
+          "type": "string"
+        },
+        "odds": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.InstantPackTreatment"
+          },
+          "type": "array"
+        },
+        "price_amount_in_cents": {
+          "type": "integer"
+        },
+        "released_at": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.InstantPackReleaseRef": {
+      "properties": {
+        "checklist_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "launch_at": {
+          "type": "string"
+        },
+        "listing_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.InstantPackReleasesResponse": {
+      "properties": {
+        "releases": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.InstantPackReleaseRef"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.InstantPackTreatment": {
+      "properties": {
+        "cards_per_pack": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "odds_display": {
+          "type": "string"
+        },
+        "reveal_order": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.InstantRipsCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.InstantRipsCategory"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.InstantRipsCategory": {
+      "properties": {
+        "id": {
+          "description": "ID is the pack-tile listing id the category tile currently links to\n-- a real FIXED/BO listing id, fetchable via GetListing (type=FIXED)\nfor that entry point's own full detail (see listing_type.go's doc\ncomment on how Instant Rips packs resolve as FIXED/BO listings).\nInstant Rips categories have no separate id space of their own in\nthe server-rendered page -- this is simply which specific pack tile\nthe category tile currently links to, confirmed live 2026-09-16.",
+          "example": "92c2820e-3248-4b02-a4cc-6e32ee0e7660",
+          "type": "string"
+        },
+        "max_price": {
+          "$ref": "#/definitions/fanaticscollect.Money"
+        },
+        "min_price": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/fanaticscollect.Money"
+            }
+          ],
+          "description": "MinPrice/MaxPrice are the category's advertised price range, e.g.\n$10.00-$100.00 for \"Collector Packs\". Either may be absent if the\npage's price-range text for a tile doesn't parse as two dollar\namounts (not observed live, but not assumed impossible)."
+        },
+        "name": {
+          "description": "Name is the category's display label, e.g. \"Collector Packs\".",
+          "example": "Collector Packs",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL is the category tile's own link -- an Instant Rips pack detail\npage (an alias for the same FIXED/BO listing ID resolves to).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.InstantRipsOddsTier": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "hit_rate_percentage": {
+          "type": "number"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.InstantRipsPack": {
+      "properties": {
+        "badge": {
+          "type": "string"
+        },
+        "cards_per_pack": {
+          "type": "integer"
+        },
+        "checklist_id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "listing_id": {
+          "type": "string"
+        },
+        "odds": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.InstantRipsOddsTier"
+          },
+          "type": "array"
+        },
+        "price": {
+          "$ref": "#/definitions/fanaticscollect.Money"
+        },
+        "status": {
+          "type": "string"
+        },
+        "tier": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.InstantRipsPackCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.InstantRipsPackCategory"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.InstantRipsPackCategory": {
+      "properties": {
+        "default_listing_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.InstantRipsPacksResponse": {
+      "properties": {
+        "category_id": {
+          "type": "string"
+        },
+        "packs": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.InstantRipsPack"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.Listing": {
+      "properties": {
+        "asking_price": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/fanaticscollect.Money"
+            }
+          ],
+          "description": "AskingPrice is set only for FIXED listings (the \"buy now\" price);\nWEEKLY/PREMIER auction lots price through StartingPrice/CurrentBid/\nSoldFor instead."
+        },
+        "auction": {
+          "$ref": "#/definitions/fanaticscollect.Auction"
+        },
+        "bid_count": {
+          "type": "integer"
+        },
+        "card_ladder": {
+          "$ref": "#/definitions/fanaticscollect.CardLadderEstimate"
+        },
+        "certified_seller": {
+          "example": "Fanatics Collect",
+          "type": "string"
+        },
+        "current_bid": {
+          "$ref": "#/definitions/fanaticscollect.Money"
+        },
+        "default_item_description": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "favorited_count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.Images"
+          },
+          "type": "array"
+        },
+        "inserted_at": {
+          "type": "string"
+        },
+        "integer_id": {
+          "type": "integer"
+        },
+        "is_closed": {
+          "type": "boolean"
+        },
+        "is_fanatics_authentic": {
+          "type": "boolean"
+        },
+        "is_flash": {
+          "type": "boolean"
+        },
+        "listing_type": {
+          "example": "WEEKLY",
+          "type": "string"
+        },
+        "lot_string": {
+          "example": "WA1 Lot: 1417",
+          "type": "string"
+        },
+        "marketplace_eye_appeal": {
+          "type": "string"
+        },
+        "sale_history": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.Sale"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "sold_date": {
+          "type": "string"
+        },
+        "sold_for": {
+          "$ref": "#/definitions/fanaticscollect.Money"
+        },
+        "starting_price": {
+          "$ref": "#/definitions/fanaticscollect.Money"
+        },
+        "status": {
+          "example": "STATUS_SOLD",
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "vault_item": {
+          "$ref": "#/definitions/fanaticscollect.VaultItem"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.Money": {
+      "properties": {
+        "amount": {
+          "example": 13.2,
+          "type": "number"
+        },
+        "currency": {
+          "example": "USD",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.NewsroomFilter": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.NewsroomFiltersResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.NewsroomFilter"
+          },
+          "type": "array"
+        },
+        "sorts": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.NewsroomSort"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.NewsroomFilter"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.NewsroomPost": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.NewsroomResponse": {
+      "properties": {
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "posts": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.NewsroomPost"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.NewsroomSort": {
+      "properties": {
+        "key": {
+          "enum": [
+            "newest",
+            "oldest"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.PackChecklistCard": {
+      "properties": {
+        "brand": {
+          "type": "string"
+        },
+        "card_number": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "number"
+        },
+        "grader": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "population": {
+          "type": "integer"
+        },
+        "set": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "tier": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "year": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.PackChecklistResponse": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.PackChecklistCard"
+          },
+          "type": "array"
+        },
+        "checklist_id": {
+          "type": "string"
+        },
+        "has_next": {
+          "type": "boolean"
+        },
+        "next_cursor": {
+          "type": "string"
+        },
+        "tier": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.RecentlyRip": {
+      "properties": {
+        "card_image_url": {
+          "type": "string"
+        },
+        "card_title": {
+          "type": "string"
+        },
+        "item_type": {
+          "type": "string"
+        },
+        "pack_image_url": {
+          "type": "string"
+        },
+        "pack_name": {
+          "type": "string"
+        },
+        "revealed_at": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.RecentlyRippedResponse": {
+      "properties": {
+        "checklist_id": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.RecentlyRip"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.Sale": {
+      "properties": {
+        "sold_date": {
+          "type": "string"
+        },
+        "sold_for": {
+          "$ref": "#/definitions/fanaticscollect.Money"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.SearchResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.SearchResult"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.SearchResult": {
+      "properties": {
+        "allow_offers": {
+          "type": "boolean"
+        },
+        "asking_price": {
+          "$ref": "#/definitions/fanaticscollect.Money"
+        },
+        "auction_name": {
+          "type": "string"
+        },
+        "auction_urn": {
+          "type": "string"
+        },
+        "brand": {
+          "type": "string"
+        },
+        "card_number": {
+          "type": "string"
+        },
+        "category_parent": {
+          "type": "string"
+        },
+        "certified_seller": {
+          "type": "string"
+        },
+        "current_price": {
+          "$ref": "#/definitions/fanaticscollect.Money"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fanatics_authentic": {
+          "type": "boolean"
+        },
+        "favorited_count": {
+          "type": "integer"
+        },
+        "grade": {
+          "type": "number"
+        },
+        "grading_service": {
+          "type": "string"
+        },
+        "great_price": {
+          "type": "boolean"
+        },
+        "has_offers": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_primary": {
+          "type": "string"
+        },
+        "image_secondary": {
+          "type": "string"
+        },
+        "lot_number": {
+          "type": "string"
+        },
+        "marketplace": {
+          "type": "string"
+        },
+        "seller_id": {
+          "type": "string"
+        },
+        "serial": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "sub_categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "teams": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.SoldItem": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "eye_appeal_grade": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "number"
+        },
+        "grading_service": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_medium": {
+          "type": "string"
+        },
+        "image_thumbnail": {
+          "type": "string"
+        },
+        "listing_id": {
+          "type": "string"
+        },
+        "marketplace": {
+          "example": "FIXED",
+          "type": "string"
+        },
+        "purchase_price": {
+          "$ref": "#/definitions/fanaticscollect.Money"
+        },
+        "serial": {
+          "type": "string"
+        },
+        "sold_date": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.SoldItemsResponse": {
+      "properties": {
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.SoldItem"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.SortOption": {
+      "properties": {
+        "display_name": {
+          "example": "Best Value",
+          "type": "string"
+        },
+        "value": {
+          "example": "best_value",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.SubCategory": {
+      "properties": {
+        "category_parent": {
+          "example": "Sports Cards",
+          "type": "string"
+        },
+        "name": {
+          "example": "Baseball",
+          "type": "string"
+        },
+        "path": {
+          "example": "Sports Cards > Baseball",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.TrendingSearchesResponse": {
+      "properties": {
+        "terms": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.VaultItem": {
+      "properties": {
+        "grading_service_url": {
+          "example": "https://www.psacard.com/cert/43185259/psa",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "integer_id": {
+          "type": "integer"
+        },
+        "origin_label": {
+          "type": "string"
+        },
+        "origin_type": {
+          "type": "string"
+        },
+        "safe_market_value": {
+          "$ref": "#/definitions/fanaticscollect.Money"
+        },
+        "similar_item_transactions": {
+          "items": {
+            "$ref": "#/definitions/fanaticscollect.Sale"
+          },
+          "type": "array"
+        },
+        "suggested_asking_price": {
+          "$ref": "#/definitions/fanaticscollect.Money"
+        },
+        "video_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.auctionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fanaticscollect.AuctionsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fanaticscollect.Categories"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.instantRipsCategoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fanaticscollect.InstantRipsCategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.listingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fanaticscollect.Listing"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fanaticscollect.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.soldItemsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fanaticscollect.SoldItemsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fanaticscollect.trendingSearchesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fanaticscollect.TrendingSearchesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/fanaticscollect/auctions": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Fanatics Collect's current and recent weekly and premier auction events -- the same short list the site's own header auction switcher and countdown banner show. This is the discovery endpoint for Search's auction_urn param: copy an event's urn value to browse every lot in that auction. A small, current/recent set (observed live: around 6 events), not a full historical archive -- older auctions' urn values found on a Search result or a GetListing response remain valid for Search even once they no longer appear here.",
+        "operationId": "fanaticscollect-auctions",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fanaticscollect.auctionsResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Fanatics Collect auction events",
+        "tags": [
+          "fanaticscollect"
+        ]
+      }
+    },
+    "/fanaticscollect/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every accepted value for GetListing's marketplace param -- WEEKLY, PREMIER, FIXED -- and for Search's marketplace, category_parent, sub_category, grading_service, status, and sort params. Discovery endpoint for those closed enums.",
+        "operationId": "fanaticscollect-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fanaticscollect.categoriesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Fanatics Collect search filter values",
+        "tags": [
+          "fanaticscollect"
+        ]
+      }
+    },
+    "/fanaticscollect/instant-packs/release": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a release's title, launch time, current status, checklist link and published odds by checklist ID. The price in cents appears when a price is published. Unknown checklists return 404. Discover the checklist ID with fanaticscollect-instant-pack-releases.",
+        "operationId": "fanaticscollect-instant-pack-release",
+        "parameters": [
+          {
+            "description": "Checklist UUID from Instant Pack releases",
+            "in": "query",
+            "name": "checklist_id",
+            "required": true,
+            "type": "string",
+            "x-example": "abab8822-3131-4fb9-a535-49b9a1e7673a"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/fanaticscollect.InstantPackRelease"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Fanatics Collect Topps Instant Pack release details",
+        "tags": [
+          "fanaticscollect"
+        ]
+      }
+    },
+    "/fanaticscollect/instant-packs/releases": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the Instant Packs releases currently published by Fanatics Collect with the release ID, checklist ID, launch time and listing ID when available. Pass a checklist ID to fanaticscollect-instant-pack-release for the product details, published checklist and pull odds.",
+        "operationId": "fanaticscollect-instant-pack-releases",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/fanaticscollect.InstantPackReleasesResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Fanatics Collect Topps Instant Packs releases",
+        "tags": [
+          "fanaticscollect"
+        ]
+      }
+    },
+    "/fanaticscollect/instant-rips/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every category Fanatics Collect's \"Instant Rips\" mystery-pack product (fanaticscollect.com/instant-rips) currently advertises on its homepage: id, name, and price range. Instant Rips is a \"buy a randomized pack, a real graded card is revealed\" product; each category's id is a real listing id, fetchable through GetListing with type=FIXED for that entry point's own full detail. This does not cover the individual pack-tier tiles within a category or the homepage's \"Recently ripped\" live feed.",
+        "operationId": "fanaticscollect-instant-rips-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fanaticscollect.instantRipsCategoriesResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Fanatics Collect Instant Rips categories",
+        "tags": [
+          "fanaticscollect"
+        ]
+      }
+    },
+    "/fanaticscollect/instant-rips/pack-categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "List the categories from both Instant Rips catalog rails, including Limited Release when available. The category ID selects a pack catalog. The separate default listing ID identifies the marketplace listing linked from the category tile.",
+        "operationId": "fanaticscollect-instant-rips-pack-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/fanaticscollect.InstantRipsPackCategoriesResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Fanatics Collect Instant Rips pack categories",
+        "tags": [
+          "fanaticscollect"
+        ]
+      }
+    },
+    "/fanaticscollect/instant-rips/pack-checklist": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Fetch up to 15 public card checklist rows for a Fanatics Collect pack checklist ID from fanaticscollect_instant_rips_packs. Each row can include card title, tier, year, brand, set, grade and population. Pass next_cursor with the same checklist_id and optional tier for the next page. An uncovered checklist can return an empty page.",
+        "operationId": "fanaticscollect-instant-rips-pack-checklist",
+        "parameters": [
+          {
+            "description": "Checklist UUID from the Instant Rips pack catalog",
+            "in": "query",
+            "name": "checklist_id",
+            "required": true,
+            "type": "string",
+            "x-example": "24863312-ea79-42d5-ae75-830b3adf75ee"
+          },
+          {
+            "description": "Optional checklist tier",
+            "enum": [
+              "BASE",
+              "CHASE",
+              "GRAIL"
+            ],
+            "in": "query",
+            "name": "tier",
+            "type": "string",
+            "x-example": "GRAIL"
+          },
+          {
+            "description": "Opaque next_cursor from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/fanaticscollect.PackChecklistResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Fanatics Collect Instant Rips card checklist",
+        "tags": [
+          "fanaticscollect"
+        ]
+      }
+    },
+    "/fanaticscollect/instant-rips/packs": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Fetch up to 15 public Instant Rips packs for a category UUID from fanaticscollect_instant_rips_pack_categories. Each row can include the pack checklist ID, listing ID, price, status, and published hit-rate tiers. Pass a checklist_id to fanaticscollect_recently_ripped to narrow reveal history. An empty list is valid.",
+        "operationId": "fanaticscollect-instant-rips-packs",
+        "parameters": [
+          {
+            "description": "Pack category UUID from pack category discovery",
+            "in": "query",
+            "name": "category_id",
+            "required": true,
+            "type": "string",
+            "x-example": "7474adad-381b-442b-b82a-45425f666ce7"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/fanaticscollect.InstantRipsPacksResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Fanatics Collect Instant Rips packs by category",
+        "tags": [
+          "fanaticscollect"
+        ]
+      }
+    },
+    "/fanaticscollect/instant-rips/recently-ripped": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Fetch up to 15 recent public Instant Rips card reveals with card and pack titles, item type, time and images. Omit checklist_id for the general feed or pass a pack checklist UUID from fanaticscollect_instant_rips_packs to narrow the feed. An uncovered pack can return an empty list.",
+        "operationId": "fanaticscollect-recently-ripped",
+        "parameters": [
+          {
+            "description": "Pack checklist UUID from the pack catalog",
+            "in": "query",
+            "name": "checklist_id",
+            "type": "string",
+            "x-example": "24863312-ea79-42d5-ae75-830b3adf75ee"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/fanaticscollect.RecentlyRippedResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Fanatics Collect Recently Ripped cards",
+        "tags": [
+          "fanaticscollect"
+        ]
+      }
+    },
+    "/fanaticscollect/listing/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns full detail for a single Fanatics Collect listing: a weekly-auction lot, a premier-auction lot, or a fixed-price \"buy now\" item (including an Instant Rips pack). Fields include title, current bid/starting/asking price, bid count, auction window and status, images, description, completed sale history, and -- when the card is stored in Fanatics' vault -- grading/authentication metadata including a direct PSA cert-verification link. Costs 1 credit per successful call.",
+        "operationId": "fanaticscollect-listing",
+        "parameters": [
+          {
+            "description": "Listing UUID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "1e389d12-6f23-11ed-9d8b-0a58a9feac02"
+          },
+          {
+            "description": "Listing type. Default: WEEKLY",
+            "enum": [
+              "WEEKLY",
+              "PREMIER",
+              "FIXED"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fanaticscollect.listingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid path/query parameters",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Listing not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Fanatics Collect upstream request failed",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Fanatics Collect listing detail",
+        "tags": [
+          "fanaticscollect"
+        ]
+      }
+    },
+    "/fanaticscollect/newsroom": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "List public Fanatics Collect newsroom posts with title, publication time, category, link and images when available. Page starts at 1. Use fanaticscollect_newsroom_filters to discover category and tag IDs and pass multiple IDs separated by hyphens. Sort newest first by default or choose oldest. An empty page is valid.",
+        "operationId": "fanaticscollect-newsroom",
+        "parameters": [
+          {
+            "description": "1-based page number",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Category ID or hyphen-separated IDs",
+            "in": "query",
+            "name": "category",
+            "type": "string",
+            "x-example": "14-12"
+          },
+          {
+            "description": "Tag ID or hyphen-separated IDs",
+            "in": "query",
+            "name": "tags",
+            "type": "string",
+            "x-example": "57"
+          },
+          {
+            "description": "Publication sort order",
+            "enum": [
+              "newest",
+              "oldest"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string",
+            "x-example": "newest"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/fanaticscollect.NewsroomResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Fanatics Collect newsroom article metadata",
+        "tags": [
+          "fanaticscollect"
+        ]
+      }
+    },
+    "/fanaticscollect/newsroom/filters": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Discover the newsroom category and tag IDs, labels and supported publication sort orders. Pass these IDs to fanaticscollect_newsroom to filter its paginated article metadata. This operation takes no parameters and reads the current archive filter catalog.",
+        "operationId": "fanaticscollect-newsroom-filters",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/fanaticscollect.NewsroomFiltersResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Fanatics Collect newsroom filter discovery",
+        "tags": [
+          "fanaticscollect"
+        ]
+      }
+    },
+    "/fanaticscollect/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Fanatics Collect's full marketplace -- weekly auctions, premier auctions, and the fixed-price \"Buy Now\" marketplace -- by free-text query, category, grading service, price/year/grade range, and listing status, in a caller-selected sort order. Only the first 2,400 or so results of a query can be paged through; later pages come back empty and are not charged, so narrow the query with filters. Costs 1 credit per successful call. See GetCategories for the accepted category, grading-service, status, and sort values.",
+        "operationId": "fanaticscollect-search",
+        "parameters": [
+          {
+            "description": "Free-text search across title, brand, subject, and set",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "aaron judge"
+          },
+          {
+            "description": "Listing type. Omit to search all three.",
+            "enum": [
+              "WEEKLY",
+              "PREMIER",
+              "FIXED"
+            ],
+            "in": "query",
+            "name": "marketplace",
+            "type": "string"
+          },
+          {
+            "description": "Top-level category",
+            "enum": [
+              "Sports Cards",
+              "Trading Card Games",
+              "Other",
+              "Video Games",
+              "Comics"
+            ],
+            "in": "query",
+            "name": "category_parent",
+            "type": "string"
+          },
+          {
+            "description": "A parent > child category path (or just the child name), e.g. \\",
+            "in": "query",
+            "name": "sub_category",
+            "type": "string"
+          },
+          {
+            "description": "Grading/authentication service",
+            "enum": [
+              "Ungraded",
+              "CGC",
+              "PSA",
+              "BGS",
+              "SGC",
+              "Other Approved",
+              "PSA/DNA",
+              "CSG",
+              "MBA",
+              "PSA_DNA",
+              "BVG",
+              "OTHER_APPROVED",
+              "BCCG",
+              "WATA",
+              "GAI",
+              "VGA",
+              "CBCS",
+              "UDA",
+              "CAC",
+              "KSA",
+              "PCGS"
+            ],
+            "in": "query",
+            "name": "grading_service",
+            "type": "string"
+          },
+          {
+            "description": "Exact seller/shop name (case-insensitive). Not a fixed enum -- match a name from a prior Search result's certified_seller field.",
+            "in": "query",
+            "name": "certified_seller",
+            "type": "string",
+            "x-example": "Fanatics Collect"
+          },
+          {
+            "description": "Exact seller id (UUID) -- browse everything one seller has listed. Not a fixed enum; match a prior Search result's seller_id field.",
+            "in": "query",
+            "name": "seller_id",
+            "type": "string",
+            "x-example": "4216b44a-9696-4263-96c3-5f58eeb9a316"
+          },
+          {
+            "description": "Exact brand/subject facet value (case-insensitive), e.g. a player, character, or set name. Not a fixed enum; match a prior Search result's brand field.",
+            "in": "query",
+            "name": "brand",
+            "type": "string",
+            "x-example": "Michael Jordan"
+          },
+          {
+            "description": "Browse every lot in one specific weekly or premier auction event. Not a fixed enum; copy the exact value from a prior Search result's auction_urn field. Only WEEKLY/PREMIER listings carry one.",
+            "in": "query",
+            "name": "auction_urn",
+            "type": "string",
+            "x-example": "WEEKLY:fb70389e-1c67-11f1-90df-0ab83224f98f"
+          },
+          {
+            "description": "Listing status. Default LIVE.",
+            "enum": [
+              "LIVE",
+              "SOLD",
+              "ALL"
+            ],
+            "in": "query",
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "description": "Filter for listings the seller accepts offers on",
+            "in": "query",
+            "name": "allow_offers",
+            "type": "boolean"
+          },
+          {
+            "description": "Filter for listings with at least one active offer pending",
+            "in": "query",
+            "name": "has_offers",
+            "type": "boolean"
+          },
+          {
+            "description": "Filter for listings Fanatics Collect itself flags as a great price vs. guide value",
+            "in": "query",
+            "name": "great_price",
+            "type": "boolean"
+          },
+          {
+            "description": "Minimum current price/bid, inclusive",
+            "in": "query",
+            "name": "min_price",
+            "type": "number"
+          },
+          {
+            "description": "Maximum current price/bid, inclusive",
+            "in": "query",
+            "name": "max_price",
+            "type": "number"
+          },
+          {
+            "description": "Minimum card/item year, inclusive",
+            "in": "query",
+            "name": "min_year",
+            "type": "integer"
+          },
+          {
+            "description": "Maximum card/item year, inclusive",
+            "in": "query",
+            "name": "max_year",
+            "type": "integer"
+          },
+          {
+            "description": "Minimum numeric grade, inclusive",
+            "in": "query",
+            "name": "min_grade",
+            "type": "number"
+          },
+          {
+            "description": "Maximum numeric grade, inclusive",
+            "in": "query",
+            "name": "max_grade",
+            "type": "number"
+          },
+          {
+            "description": "Result order. Default best_value.",
+            "enum": [
+              "recommended",
+              "recently_added",
+              "best_deals",
+              "lot_number",
+              "lowest_price",
+              "highest_price",
+              "best_value",
+              "earliest_year",
+              "latest_year",
+              "earliest_sale_date",
+              "latest_sale_date"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "1-based page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Results per page, default 24, max 100",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fanaticscollect.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Fanatics Collect listings",
+        "tags": [
+          "fanaticscollect"
+        ]
+      }
+    },
+    "/fanaticscollect/sold-items": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Fanatics Collect's sales-history archive -- every completed sale across every marketplace, not just what the live search index currently surfaces. A separate product from Search, reached from the \"View all sold items\" link on every marketplace search page. purchase_price is what the buyer paid in US dollars: for WEEKLY and PREMIER auction sales it includes the buyer's premium, so it is higher than the listing's final bid; for FIXED sales it equals the asking price. Only the first 1,000 results of a query can be paged through; later pages come back empty and are not charged, so narrow the query with filters to reach older sales. Costs 3 credits per successful call. See GetCategories for the accepted category, grading-service, eye-appeal-grade, and sort values.",
+        "operationId": "fanaticscollect-sold-items",
+        "parameters": [
+          {
+            "description": "Free-text search across item title",
+            "in": "query",
+            "name": "title",
+            "type": "string",
+            "x-example": "aaron judge"
+          },
+          {
+            "description": "Item category",
+            "enum": [
+              "Trading Cards",
+              "Baseball",
+              "Basketball",
+              "Football",
+              "Hockey",
+              "Golf",
+              "Boxing & MMA",
+              "Soccer",
+              "Tennis",
+              "Racing",
+              "Misc Sports",
+              "Non-Sport",
+              "Yu-Gi-Oh!",
+              "Magic The Gathering",
+              "Pokémon",
+              "Collectible Card Games",
+              "Miscellaneous",
+              "Memorabilia",
+              "Photos",
+              "Comics",
+              "Tickets",
+              "Coins",
+              "Video Games"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Grading/authentication service, including ungraded for raw items",
+            "enum": [
+              "PSA",
+              "SGC",
+              "BGS",
+              "BVG",
+              "BCCG",
+              "CGC",
+              "CSG",
+              "ungraded"
+            ],
+            "in": "query",
+            "name": "grading_service",
+            "type": "string"
+          },
+          {
+            "description": "Eye-appeal grade",
+            "enum": [
+              "Eye Appeal - A",
+              "Eye Appeal - E",
+              "Eye Appeal - S"
+            ],
+            "in": "query",
+            "name": "eye_appeal_grade",
+            "type": "string"
+          },
+          {
+            "description": "Minimum card/item year, inclusive",
+            "in": "query",
+            "name": "min_year",
+            "type": "integer"
+          },
+          {
+            "description": "Maximum card/item year, inclusive",
+            "in": "query",
+            "name": "max_year",
+            "type": "integer"
+          },
+          {
+            "description": "Minimum sold price, inclusive",
+            "in": "query",
+            "name": "min_price",
+            "type": "number"
+          },
+          {
+            "description": "Maximum sold price, inclusive",
+            "in": "query",
+            "name": "max_price",
+            "type": "number"
+          },
+          {
+            "description": "Result order. Default sold_date_desc.",
+            "enum": [
+              "sold_date_desc",
+              "highest_price",
+              "lowest_price"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "1-based page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Results per page, default 20, max 50; larger values are lowered to 50",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fanaticscollect.soldItemsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Fanatics Collect sold items",
+        "tags": [
+          "fanaticscollect"
+        ]
+      }
+    },
+    "/fanaticscollect/trending-searches": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Fanatics Collect's own currently trending search terms -- the same list shown in the site's own header search box before the visitor types anything.",
+        "operationId": "fanaticscollect-trending-searches",
+        "parameters": [
+          {
+            "description": "Number of terms to return, 1-50, default 8",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 8
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fanaticscollect.trendingSearchesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Fanatics Collect trending search terms",
+        "tags": [
+          "fanaticscollect"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "fanaticscollect"
+    }
+  ]
+}
